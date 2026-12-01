@@ -22,17 +22,23 @@ const yazilar = Object.entries(yaziModulleri)
     <title>{BASLIK}</title>
     <style>
       :root {
-        --bg: #000000;
-        --surface: #111111;
-        --surface-hover: #1a1a1a;
-        --text: #f5f5f5;
-        --muted: #a3a3a3;
-        --border: #262626;
+        color-scheme: dark;
+        --bg: #0f1115;
+        --surface: #171a21;
+        --surface-hover: #1e222b;
+        --text: #e6e8ec;
+        --heading: #ffffff;
+        --muted: #9aa3b2;
+        --border: #2a2f3a;
         --accent: #38bdf8;
       }
 
       * {
         box-sizing: border-box;
+      }
+
+      html {
+        background: var(--bg);
       }
 
       body {
@@ -43,6 +49,7 @@ const yazilar = Object.entries(yaziModulleri)
         padding: 3.5rem 1.25rem;
         color: var(--text);
         background: var(--bg);
+        min-height: 100vh;
       }
 
       header {
@@ -56,7 +63,7 @@ const yazilar = Object.entries(yaziModulleri)
         font-size: 2.2rem;
         font-weight: 750;
         letter-spacing: -0.025em;
-        color: #ffffff;
+        color: var(--heading);
       }
 
       .subtitle {
@@ -99,7 +106,7 @@ const yazilar = Object.entries(yaziModulleri)
         margin: 0 0 0.45rem;
         font-size: 1.3rem;
         font-weight: 650;
-        color: var(--text);
+        color: var(--heading);
       }
 
       .post-desc {
@@ -127,15 +134,4 @@ const yazilar = Object.entries(yaziModulleri)
     <main class="post-list">
       {yazilar.map((yazi) => (
         <a class="post-card" href={yazi.url}>
-          {yazi.frontmatter.date && <div class="post-date">{yazi.frontmatter.date}</div>}
-          <h2 class="post-title">{yazi.frontmatter.title || "Başlıksız Yazı"}</h2>
-          {yazi.frontmatter.description && <p class="post-desc">{yazi.frontmatter.description}</p>}
-        </a>
-      ))}
-    </main>
-
-    <footer>
-      {BASLIK} · ceyoe.com
-    </footer>
-  </body>
-</html>
+          {yazi.frontmatter.date &&
