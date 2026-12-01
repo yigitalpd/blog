@@ -1,0 +1,30 @@
+media:
+  input: public/images
+  output: /images
+
+content:
+  - name: yazilar
+    label: Yazılar
+    type: collection
+    path: src/pages/yazilar
+    extension: md
+    fields:
+      - name: layout
+        label: Şablon
+        type: string
+        default: ../../layouts/BlogLayout.astro
+        hidden: true
+      - name: title
+        label: Başlık
+        type: string
+        required: true
+      - name: date
+        label: Tarih
+        type: string
+        required: true
+      - name: description
+        label: Kısa Açıklama
+        type: string
+      - name: body
+        label: Yazı İçeriği
+        type: rich-text
