@@ -132,4 +132,13 @@ const yazilar = Object.entries(yaziModulleri)
         <a class="post-card" href={yazi.url}>
           {yazi.frontmatter.date && <div class="post-date">{yazi.frontmatter.date}</div>}
           <h2 class="post-title">{yazi.frontmatter.title || "Başlıksız Yazı"}</h2>
-          {yazi.frontmatter.description && <p
+          {yazi.frontmatter.description && <p class="post-desc">{yazi.frontmatter.description}</p>}
+        </a>
+      ))}
+    </main>
+
+    <footer>
+      {BASLIK} · ceyoe.com
+    </footer>
+  </body>
+</html>
