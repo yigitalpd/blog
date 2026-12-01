@@ -1,0 +1,39 @@
+---
+const yazilar = Object.values(import.meta.glob('./yazilar/*.md', { eager: true }));
+---
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Benim Bloğum</title>
+    <style>
+      body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.6; max-width: 720px; margin: 0 auto; padding: 2rem 1.2rem; color: #1f2937; background: #fafafa; }
+      header { margin-bottom: 2.5rem; border-bottom: 1px solid #e5e7eb; padding-bottom: 1.2rem; }
+      h1 { margin: 0; font-size: 2rem; color: #111827; }
+      .bio { color: #4b5563; margin-top: 0.5rem; }
+      .post-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 1.2rem; margin-bottom: 1rem; transition: box-shadow 0.2s; }
+      .post-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+      .post-card h2 { margin: 0 0 0.4rem 0; font-size: 1.25rem; }
+      .post-card a { color: #111827; text-decoration: none; }
+      .post-card a:hover { color: #2563eb; }
+      .date { font-size: 0.85rem; color: #6b7280; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Benim Bloğum</h1>
+      <p class="bio">Notlarım, projelerim ve yazılarım.</p>
+    </header>
+
+    <main>
+      {yazilar.map((yazi: any) => (
+        <div class="post-card">
+          <h2><a href={yazi.url}>{yazi.frontmatter.title}</a></h2>
+          <div class="date">{yazi.frontmatter.date}</div>
+          <p>{yazi.frontmatter.description}</p>
+        </div>
+      ))}
+    </main>
+  </body>
+</html>

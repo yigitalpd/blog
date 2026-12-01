@@ -1,0 +1,30 @@
+---
+const { frontmatter } = Astro.props;
+---
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{frontmatter.title}</title>
+    <style>
+      body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.7; max-width: 720px; margin: 0 auto; padding: 2rem 1.2rem; color: #1f2937; background: #fafafa; }
+      header { margin-bottom: 2rem; border-bottom: 1px solid #e5e7eb; padding-bottom: 1rem; }
+      a { color: #2563eb; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .date { color: #6b7280; font-size: 0.9rem; }
+      article h1 { font-size: 2rem; margin-bottom: 0.3rem; color: #111827; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href="/">← Ana Sayfaya Dön</a>
+    </header>
+    <article>
+      <h1>{frontmatter.title}</h1>
+      <p class="date">{frontmatter.date}</p>
+      <hr style="border: 0; border-top: 1px solid #e5e7eb; margin: 1.5rem 0;" />
+      <slot />
+    </article>
+  </body>
+</html>
