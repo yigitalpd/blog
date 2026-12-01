@@ -22,12 +22,12 @@ const yazilar = Object.entries(yaziModulleri)
     <title>{BASLIK}</title>
     <style>
       :root {
-        --bg: #0b0f19;
-        --surface: #131a2a;
-        --surface-hover: #192236;
-        --text: #f1f5f9;
-        --muted: #94a3b8;
-        --border: #1e293b;
+        --bg: #000000;
+        --surface: #111111;
+        --surface-hover: #1a1a1a;
+        --text: #f5f5f5;
+        --muted: #a3a3a3;
+        --border: #262626;
         --accent: #38bdf8;
       }
 
@@ -56,9 +56,7 @@ const yazilar = Object.entries(yaziModulleri)
         font-size: 2.2rem;
         font-weight: 750;
         letter-spacing: -0.025em;
-        background: linear-gradient(135deg, #f8fafc 0%, #38bdf8 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
+        color: #ffffff;
       }
 
       .subtitle {
@@ -81,14 +79,13 @@ const yazilar = Object.entries(yaziModulleri)
         padding: 1.4rem 1.6rem;
         text-decoration: none;
         color: inherit;
-        transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+        transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
       }
 
       .post-card:hover {
         transform: translateY(-2px);
         background: var(--surface-hover);
         border-color: var(--accent);
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
       }
 
       .post-date {
