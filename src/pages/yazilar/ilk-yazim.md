@@ -1,14 +1,9 @@
-\---
-
+---
 layout: ../../layouts/BlogLayout.astro
-
 title: "Merhaba Dünya: İlk Blog Yazım"
-
 date: "1 Aralık 2026"
-
 description: "Kendi alan adım ve Astro altyapısıyla kurduğum bloğun ilk yazısı."
-
-\---
+---
 
 
 
