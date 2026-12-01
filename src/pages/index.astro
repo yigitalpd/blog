@@ -1,5 +1,12 @@
 ---
-const yazilar = Object.values(import.meta.glob('./yazilar/*.md', { eager: true }));
+const yaziModulleri = import.meta.glob('./yazilar/*.md', { eager: true });
+const yazilar = Object.entries(yaziModulleri).map(([dosyaYolu, mod]: [string, any]) => {
+  const slug = dosyaYolu.replace('./yazilar/', '').replace(/\.md$/, '');
+  return {
+    url: mod.url || `/yazilar/${slug}/`,
+    frontmatter: mod.frontmatter || {}
+  };
+});
 ---
 <!doctype html>
 <html lang="tr">
@@ -12,8 +19,7 @@ const yazilar = Object.values(import.meta.glob('./yazilar/*.md', { eager: true }
       header { margin-bottom: 2.5rem; border-bottom: 1px solid #e5e7eb; padding-bottom: 1.2rem; }
       h1 { margin: 0; font-size: 2rem; color: #111827; }
       .bio { color: #4b5563; margin-top: 0.5rem; }
-      .post-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 1.2rem; margin-bottom: 1rem; transition: box-shadow 0.2s; }
-      .post-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+      .post-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 1.2rem; margin-bottom: 1rem; }
       .post-card h2 { margin: 0 0 0.4rem 0; font-size: 1.25rem; }
       .post-card a { color: #111827; text-decoration: none; }
       .post-card a:hover { color: #2563eb; }
@@ -27,12 +33,12 @@ const yazilar = Object.values(import.meta.glob('./yazilar/*.md', { eager: true }
     </header>
 
     <main>
-      {yazilar.map((yazi: any) => (
-        <div class="post-card">
-          <h2><a href={yazi.url}>{yazi.frontmatter.title}</a></h2>
-          <div class="date">{yazi.frontmatter.date}</div>
-          <p>{yazi.frontmatter.description}</p>
-        </div>
+      {yazilar.map((yazi) => (
+        <article class="post-card">
+          <h2><a href={yazi.url}>{yazi.frontmatter.title || 'Başlıksız Yazı'}</a></h2>
+          <div class="date">{yazi.frontmatter.date || ''}</div>
+          <p>{yazi.frontmatter.description || ''}</p>
+        </article>
       ))}
     </main>
   </body>
