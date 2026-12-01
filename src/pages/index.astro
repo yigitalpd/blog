@@ -1,5 +1,4 @@
 ---
-// güncelleme
 const BASLIK = "C'nin Blogu";
 const ALT_BASLIK = "Notlarım, projelerim ve yazılarım.";
 
@@ -21,16 +20,16 @@ const yazilar = Object.entries(yaziModulleri)
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{BASLIK}</title>
-    <style>
+    <style is:global>
       :root {
         color-scheme: dark;
-        --bg: #0f1115;
-        --surface: #171a21;
-        --surface-hover: #1e222b;
+        --bg: #000000;
+        --surface: #121212;
+        --surface-hover: #1c1c1c;
         --text: #e6e8ec;
         --heading: #ffffff;
         --muted: #9aa3b2;
-        --border: #2a2f3a;
+        --border: #262626;
         --accent: #38bdf8;
       }
 
@@ -38,8 +37,12 @@ const yazilar = Object.entries(yaziModulleri)
         box-sizing: border-box;
       }
 
-      html {
-        background: var(--bg);
+      html,
+      body {
+        background-color: var(--bg);
+        color: var(--text);
+        margin: 0;
+        min-height: 100vh;
       }
 
       body {
@@ -48,9 +51,6 @@ const yazilar = Object.entries(yaziModulleri)
         max-width: 740px;
         margin: 0 auto;
         padding: 3.5rem 1.25rem;
-        color: var(--text);
-        background: var(--bg);
-        min-height: 100vh;
       }
 
       header {
